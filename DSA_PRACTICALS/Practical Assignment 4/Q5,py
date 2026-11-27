@@ -1,0 +1,67 @@
+class Node:
+    def __init__(self,value):
+        self.left = None
+        self.data = value
+        self.right = None
+
+class BST:
+    def __init__(self):
+        self.root = None
+
+    def insert(self,new_node):
+        if self.root is None:
+            self.root = new_node
+        else:
+            temp = self.root
+
+            while True:
+                if new_node.data < temp.data:
+                    if temp.left is None:
+                        temp.left = new_node
+                        return
+                    else:
+                        temp = temp.left
+                else:
+                    if temp.right is None:
+                        temp.right = new_node
+                        return
+                    else:
+                        temp = temp.right
+
+    def search(self,key):
+        temp = self.root
+
+        while temp:
+            if temp.data == key:
+                return True
+
+            elif key < temp.data:
+                temp = temp.left
+
+            else:
+                temp = temp.right
+
+        return False
+
+
+b = BST()
+
+b.insert(Node(45))
+b.insert(Node(78))
+b.insert(Node(32))
+b.insert(Node(89))
+b.insert(Node(56))
+b.insert(Node(92))
+b.insert(Node(67))
+b.insert(Node(34))
+b.insert(Node(85))
+b.insert(Node(73))
+b.insert(Node(61))
+b.insert(Node(98))
+
+key = int(input("Enter score to search: "))
+
+if b.search(key):
+    print("Score found.")
+else:
+    print("Score not found.")
