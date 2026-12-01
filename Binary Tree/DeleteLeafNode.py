@@ -92,7 +92,8 @@ b.insert(Node(500))
 b.insert(Node(50))
 
 # Delete leaf node 4
-b.delete_leaf(4)
+key=int(input("Enter the node to be deleted: "))
+b.delete_leaf(key)
 
 # Display BST after deletion
 print("Inorder Traversal after deletion:")
