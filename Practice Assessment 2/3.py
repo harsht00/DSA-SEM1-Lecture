@@ -89,7 +89,7 @@ st.pop()
 st.peek()
 
 # Search
-st.search(45)
+st.search(90)
 
 # Count
 st.count()

@@ -13,89 +13,68 @@ class stack:
     def isempty(self):
         return self.top is None
 
-    # 1. Push
+    # 1. Push - Book ticket
     def push(self, new_node):
         new_node.next = self.top
         self.top = new_node
 
-    # 2. Display
+    # 2. Display booked tickets
     def print(self):
         temp = self.top
-        print("Available parcels:")
+        print("Booked Tickets:")
         while temp:
             print(temp.data)
             temp = temp.next
 
-    # 3. Pop
+    # 3 & 4. Pop - Cancel latest ticket
     def pop(self):
         if self.isempty():
-            print("Stack is empty")
+            print("No tickets available")
         else:
             temp = self.top
-            print("Dispatched parcel:", temp.data)
+            print("Cancelled Ticket ID:", temp.data)
             self.top = self.top.next
             temp = None
 
-    # 4. Peek
-    def peek(self):
-        if self.isempty():
-            print("Stack is empty")
-        else:
-            print("Next parcel:", self.top.data)
-
-    # 5. Search
+    # 5. Search ticket
     def search(self, key):
         temp = self.top
         while temp:
             if temp.data == key:
-                print("Parcel found:", key)
+                print("Ticket found:", key)
                 return
             temp = temp.next
-        print("Parcel not found")
+        print("Ticket not found")
 
-    # 6. Count
+    # 6. Count tickets
     def count(self):
         temp = self.top
         c = 0
         while temp:
             c += 1
             temp = temp.next
-        print("Total parcels:", c)
-
-    # 7. Clear
-    def clear(self):
-        self.top = None
-        print("All parcel records cleared")
+        print("Total booked tickets:", c)
 
 
-# Main program
+# Main Program
 
 st = stack()
 
-# Adding parcels
-st.push(Node(10))
-st.push(Node(100))
-st.push(Node(45))
-st.push(Node(78))
-st.push(Node(90))
+# Book tickets
+st.push(Node(101))
+st.push(Node(102))
+st.push(Node(103))
+st.push(Node(104))
+st.push(Node(105))
 
-# Display
+# Display tickets
 st.print()
 
-# Dispatch
+# Cancel latest ticket
 st.pop()
 
-# Peek
-st.peek()
+# Search ticket
+st.search(103)
 
-# Search
-st.search(45)
-
-# Count
+# Count tickets
 st.count()
-
-# Clear
-st.clear()
-
-# Display after clearing
-st.print()
